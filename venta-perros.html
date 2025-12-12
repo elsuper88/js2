@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Venta de Perros - Los Mejores Cachorros</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        nav {
+            background: #333;
+            color: white;
+            padding: 1rem;
+            text-align: center;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 1.5rem;
+            font-size: 1.1rem;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #667eea;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .intro {
+            text-align: center;
+            margin: 3rem 0;
+            padding: 2rem;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+
+        .intro h2 {
+            color: #667eea;
+            margin-bottom: 1rem;
+            font-size: 2rem;
+        }
+
+        .dogs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .dog-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .dog-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 12px rgba(0,0,0,0.2);
+        }
+
+        .dog-image {
+            width: 100%;
+            height: 250px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+        }
+
+        .dog-info {
+            padding: 1.5rem;
+        }
+
+        .dog-info h3 {
+            color: #333;
+            margin-bottom: 0.5rem;
+            font-size: 1.5rem;
+        }
+
+        .dog-breed {
+            color: #667eea;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .dog-description {
+            margin: 1rem 0;
+            color: #666;
+        }
+
+        .dog-details {
+            display: flex;
+            justify-content: space-between;
+            margin: 1rem 0;
+            padding: 1rem;
+            background: #f8f9fa;
+            border-radius: 5px;
+        }
+
+        .detail-item {
+            text-align: center;
+        }
+
+        .detail-label {
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .detail-value {
+            font-weight: bold;
+            color: #333;
+            margin-top: 0.3rem;
+        }
+
+        .price {
+            font-size: 1.8rem;
+            color: #28a745;
+            font-weight: bold;
+            margin: 1rem 0;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 2rem;
+            background: #667eea;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: background 0.3s;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            width: 100%;
+            text-align: center;
+        }
+
+        .btn:hover {
+            background: #764ba2;
+        }
+
+        .features {
+            background: #f8f9fa;
+            padding: 3rem 2rem;
+            margin: 3rem 0;
+            border-radius: 10px;
+        }
+
+        .features h2 {
+            text-align: center;
+            color: #667eea;
+            margin-bottom: 2rem;
+            font-size: 2rem;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-item {
+            text-align: center;
+            padding: 1.5rem;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-item h3 {
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+
+        .contact {
+            text-align: center;
+            padding: 3rem 2rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 10px;
+            margin: 3rem 0;
+        }
+
+        .contact h2 {
+            margin-bottom: 1rem;
+            font-size: 2rem;
+        }
+
+        .contact p {
+            font-size: 1.2rem;
+            margin: 1rem 0;
+        }
+
+        .contact a {
+            color: white;
+            text-decoration: underline;
+        }
+
+        footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 0.3rem 0.8rem;
+            background: #28a745;
+            color: white;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.8rem;
+            }
+
+            nav a {
+                display: block;
+                margin: 0.5rem 0;
+            }
+
+            .dogs-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>🐕 Venta de Perros Premium 🐕</h1>
+        <p>Los mejores cachorros con garantía de salud y pedigree</p>
+    </header>
+
+    <nav>
+        <a href="#home">Inicio</a>
+        <a href="#perros">Nuestros Perros</a>
+        <a href="#servicios">Servicios</a>
+        <a href="#contacto">Contacto</a>
+    </nav>
+
+    <div class="container">
+        <div class="intro" id="home">
+            <h2>Bienvenido a Nuestra Tienda</h2>
+            <p>Ofrecemos cachorros de raza pura, criados con amor y cuidado profesional. Todos nuestros perros cuentan con certificado de salud, vacunas al día y garantía. Encuentra tu compañero perfecto hoy mismo.</p>
+        </div>
+
+        <h2 style="text-align: center; color: #667eea; font-size: 2.5rem; margin: 3rem 0;" id="perros">Perros Disponibles</h2>
+
+        <div class="dogs-grid">
+            <div class="dog-card">
+                <div class="dog-image">🐕</div>
+                <div class="dog-info">
+                    <span class="status-badge">Disponible</span>
+                    <h3>Max</h3>
+                    <p class="dog-breed">Golden Retriever</p>
+                    <p class="dog-description">
+                        Hermoso cachorro Golden Retriever macho de 3 meses. Muy juguetón, sociable y perfecto para familias con niños. Entrenamiento inicial completado.
+                    </p>
+                    <div class="dog-details">
+                        <div class="detail-item">
+                            <div class="detail-label">Edad</div>
+                            <div class="detail-value">3 meses</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Sexo</div>
+                            <div class="detail-value">Macho</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Tamaño</div>
+                            <div class="detail-value">Grande</div>
+                        </div>
+                    </div>
+                    <div class="price">$850</div>
+                    <button class="btn">Contactar</button>
+                </div>
+            </div>
+
+            <div class="dog-card">
+                <div class="dog-image">🐩</div>
+                <div class="dog-info">
+                    <span class="status-badge">Disponible</span>
+                    <h3>Luna</h3>
+                    <p class="dog-breed">Poodle Toy</p>
+                    <p class="dog-description">
+                        Adorable Poodle Toy hembra de 2 meses. Inteligente, hipoalergénica y de tamaño perfecto para apartamentos. Ideal para personas alérgicas.
+                    </p>
+                    <div class="dog-details">
+                        <div class="detail-item">
+                            <div class="detail-label">Edad</div>
+                            <div class="detail-value">2 meses</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Sexo</div>
+                            <div class="detail-value">Hembra</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Tamaño</div>
+                            <div class="detail-value">Pequeño</div>
+                        </div>
+                    </div>
+                    <div class="price">$650</div>
+                    <button class="btn">Contactar</button>
+                </div>
+            </div>
+
+            <div class="dog-card">
+                <div class="dog-image">🦮</div>
+                <div class="dog-info">
+                    <span class="status-badge">Disponible</span>
+                    <h3>Rocky</h3>
+                    <p class="dog-breed">Pastor Alemán</p>
+                    <p class="dog-description">
+                        Pastor Alemán macho de 4 meses. Excelente para protección y compañía. Muy inteligente, leal y con gran capacidad de aprendizaje.
+                    </p>
+                    <div class="dog-details">
+                        <div class="detail-item">
+                            <div class="detail-label">Edad</div>
+                            <div class="detail-value">4 meses</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Sexo</div>
+                            <div class="detail-value">Macho</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Tamaño</div>
+                            <div class="detail-value">Grande</div>
+                        </div>
+                    </div>
+                    <div class="price">$900</div>
+                    <button class="btn">Contactar</button>
+                </div>
+            </div>
+
+            <div class="dog-card">
+                <div class="dog-image">🐕‍🦺</div>
+                <div class="dog-info">
+                    <span class="status-badge">Disponible</span>
+                    <h3>Bella</h3>
+                    <p class="dog-breed">Beagle</p>
+                    <p class="dog-description">
+                        Beagle hembra de 3 meses. Energética, cariñosa y perfecta para familias activas. Excelente con niños y otros animales.
+                    </p>
+                    <div class="dog-details">
+                        <div class="detail-item">
+                            <div class="detail-label">Edad</div>
+                            <div class="detail-value">3 meses</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Sexo</div>
+                            <div class="detail-value">Hembra</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Tamaño</div>
+                            <div class="detail-value">Mediano</div>
+                        </div>
+                    </div>
+                    <div class="price">$700</div>
+                    <button class="btn">Contactar</button>
+                </div>
+            </div>
+
+            <div class="dog-card">
+                <div class="dog-image">🐶</div>
+                <div class="dog-info">
+                    <span class="status-badge">Disponible</span>
+                    <h3>Thor</h3>
+                    <p class="dog-breed">Husky Siberiano</p>
+                    <p class="dog-description">
+                        Husky Siberiano macho de 3 meses. Ojos azules impresionantes, muy activo y sociable. Necesita ejercicio diario y espacio amplio.
+                    </p>
+                    <div class="dog-details">
+                        <div class="detail-item">
+                            <div class="detail-label">Edad</div>
+                            <div class="detail-value">3 meses</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Sexo</div>
+                            <div class="detail-value">Macho</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Tamaño</div>
+                            <div class="detail-value">Grande</div>
+                        </div>
+                    </div>
+                    <div class="price">$950</div>
+                    <button class="btn">Contactar</button>
+                </div>
+            </div>
+
+            <div class="dog-card">
+                <div class="dog-image">🐕</div>
+                <div class="dog-info">
+                    <span class="status-badge">Disponible</span>
+                    <h3>Coco</h3>
+                    <p class="dog-breed">Bulldog Francés</p>
+                    <p class="dog-description">
+                        Bulldog Francés hembra de 2 meses. Compacta, cariñosa y perfecta para apartamentos. Temperamento tranquilo y adaptable.
+                    </p>
+                    <div class="dog-details">
+                        <div class="detail-item">
+                            <div class="detail-label">Edad</div>
+                            <div class="detail-value">2 meses</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Sexo</div>
+                            <div class="detail-value">Hembra</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Tamaño</div>
+                            <div class="detail-value">Pequeño</div>
+                        </div>
+                    </div>
+                    <div class="price">$1,200</div>
+                    <button class="btn">Contactar</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="features" id="servicios">
+            <h2>Nuestros Servicios</h2>
+            <div class="features-grid">
+                <div class="feature-item">
+                    <div class="feature-icon">✅</div>
+                    <h3>Garantía de Salud</h3>
+                    <p>Todos nuestros cachorros incluyen certificado veterinario y garantía de salud por escrito.</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">💉</div>
+                    <h3>Vacunas al Día</h3>
+                    <p>Vacunación completa según edad, desparasitación interna y externa incluidas.</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">📋</div>
+                    <h3>Pedigree Certificado</h3>
+                    <p>Documentación oficial de pedigree y registro genealógico de raza pura.</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">🏠</div>
+                    <h3>Entrega a Domicilio</h3>
+                    <p>Servicio de entrega segura a tu hogar con asesoría inicial incluida.</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">🎓</div>
+                    <h3>Asesoría Gratuita</h3>
+                    <p>Orientación profesional sobre cuidados, alimentación y entrenamiento.</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">💝</div>
+                    <h3>Kit de Bienvenida</h3>
+                    <p>Incluye alimento inicial, juguetes, plato y manual de cuidados.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="contact" id="contacto">
+            <h2>¿Interesado en Adoptar?</h2>
+            <p>Contáctanos para más información sobre nuestros cachorros disponibles</p>
+            <p>📱 Teléfono: <a href="tel:+123456789">+1 (234) 567-890</a></p>
+            <p>📧 Email: <a href="mailto:info@ventadeperros.com">info@ventadeperros.com</a></p>
+            <p>📍 Dirección: Calle Principal #123, Ciudad</p>
+            <p>🕐 Horario: Lunes a Sábado 9:00 AM - 6:00 PM</p>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Venta de Perros Premium. Todos los derechos reservados.</p>
+        <p>Criadores responsables comprometidos con el bienestar animal</p>
+    </footer>
+</body>
+</html>
